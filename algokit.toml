@@ -1,0 +1,4 @@
+[project]
+type = "contract"
+name = "trustchain"
+artifacts = "contracts/artifacts"

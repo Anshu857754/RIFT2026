@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-0: #020713;
+  --bg-1: #0a1330;
+  --bg-2: #1b2551;
+  --surface: rgba(9, 16, 36, 0.62);
+  --surface-soft: rgba(12, 20, 44, 0.38);
+  --text-primary: #eef4ff;
+  --text-secondary: #bcc9e6;
+  --line: rgba(120, 142, 181, 0.34);
+  --accent-cyan: #46d6ff;
+  --accent-violet: #8a6dff;
+}
+
+[data-theme="day"] {
+  --bg-0: #e9f1ff;
+  --bg-1: #dce8ff;
+  --bg-2: #c9dcff;
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-soft: rgba(244, 248, 255, 0.72);
+  --text-primary: #13213f;
+  --text-secondary: #2f446d;
+  --line: rgba(87, 114, 168, 0.34);
+  --accent-cyan: #0ea5c6;
+  --accent-violet: #6c48f7;
+}
+
+html,
+body,
+#__next {
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+}
+
+body {
+  @apply antialiased;
+  background: var(--bg-0);
+  color: var(--text-primary);
+  font-feature-settings: "ss01" on, "ss02" on;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.app-shell::before,
+.app-shell::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  transition: opacity 0.6s ease;
+}
+
+.app-shell::before {
+  background:
+    radial-gradient(52% 46% at 13% 11%, color-mix(in srgb, var(--accent-cyan) 45%, transparent), transparent 70%),
+    radial-gradient(42% 44% at 90% 4%, color-mix(in srgb, var(--accent-violet) 40%, transparent), transparent 70%),
+    linear-gradient(130deg, var(--bg-0) 0%, var(--bg-1) 52%, var(--bg-2) 100%);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.app-shell::after {
+  z-index: -1;
+  opacity: 0.75;
+  background:
+    radial-gradient(32% 38% at 70% 62%, color-mix(in srgb, var(--accent-cyan) 18%, transparent), transparent 68%),
+    radial-gradient(28% 28% at 24% 72%, color-mix(in srgb, var(--accent-violet) 22%, transparent), transparent 64%);
+  animation: pulse 9s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, -1.5%, 0) scale(1.04);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.glass {
+  background: linear-gradient(150deg, var(--surface) 0%, var(--surface-soft) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+}
+
+.neon-border {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent-cyan) 45%, transparent),
+    0 10px 40px -18px color-mix(in srgb, var(--accent-cyan) 40%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.soft-float {
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.soft-float:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent-cyan) 45%, transparent),
+    0 14px 38px -16px color-mix(in srgb, var(--accent-violet) 42%, transparent);
+}
+
+.btn-primary {
+  background: linear-gradient(92deg, var(--accent-cyan), var(--accent-violet));
+  color: #041120;
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent-cyan) 80%, #ffffff 20%);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
